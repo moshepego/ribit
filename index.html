@@ -222,6 +222,7 @@ dialog{padding-bottom:0}dialog :is(input,select,textarea){scroll-margin:70px 0 1
 @media(max-width:600px){.flat{grid-template-columns:1fr 1fr;gap:10px 16px}.flat dd{font-size:16px}.ca tbody td:nth-child(6){grid-area:3/1/4/4;margin-top:6px}.txb button{flex:1;min-height:40px}}
 @media(max-width:600px){.seg{gap:6px}.seg button{flex:1 1 auto;padding-inline:6px;font-size:15px}}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}#x-mh{margin:-8px 0 0}@media(min-width:601px){.ph{display:none}}@media(max-width:600px){#dlg .dact button{padding-inline:12px;font-size:15px}#dlg .dact .row{gap:6px}}
+#toast{pointer-events:none}#toast button{pointer-events:auto}
 </style>
 <script>try{const s=localStorage.getItem("ribit-look");if(s)document.documentElement.dataset.skin=s;if(localStorage.getItem("ribit-dense"))document.documentElement.dataset.dense=1}catch{}</script>
 </head>
@@ -2632,8 +2633,16 @@ omni.onkeydown = e => {
 };
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.code === 'KeyK' && !shut && !dlg.open) { e.preventDefault(); omni.focus(); } });
 
-let drawing = false;
-function render() {
+/* מסך שמתחלף בין הלחיצה לשחרור מעלים את הכפתור, והלחיצה הולכת לאיבוד. לכן ציור שמגיע באמצע לחיצה מחכה לסופה */
+let press = 0, held2 = false, pt = 0;
+const letGo = () => { clearTimeout(pt); if (!press) return; press = 0; if (held2) setTimeout(() => { if (held2 && !press) render(); }); };
+addEventListener('pointerdown', e => { clearTimeout(pt); const t = e.target.closest?.('select,button,a,label,summary,tr,[data-a],input[type=checkbox]'); if (!t || t.tagName === 'SELECT' || !main.contains(t) && !t.closest('header')) return; press = Date.now(); pt = setTimeout(letGo, 4000); }, true);
+addEventListener('pointerup', () => { if (press) { clearTimeout(pt); pt = setTimeout(letGo, 150); } }, true);
+for (const k of ['click', 'pointercancel', 'contextmenu', 'blur']) addEventListener(k, e => { if (k !== 'blur' || e.target === window) letGo(); }, true);
+let drawing = false, drawn = '', drawnEl = null;
+/* bg: עדכון שהגיע ברקע. אם המסך יוצא זהה לא נוגעים בו */
+function render(bg) {
+  if (press && ready && !shut) { held2 = true; return; } held2 = false;
   if (shut) { if (!P.pin) unlock(); return; } $('lockb').hidden = !P.pin || !ready; $('helpb').hidden = location.hash === '#guide';
   const h = location.hash.slice(1) || 'home', em = h.match(/^(acc|loan|client)-(.+)$/), acc = em && em[1] === 'acc', v = em ? em[1] : V[h] ? h : 'home', f = document.activeElement, fid = main.contains(f) ? f.id : '', sel = fid && f.selectionStart != null ? [f.selectionStart, f.selectionEnd] : null;
   $('asof').value = asOf(); $('heb').textContent = heb(asOf()); $('today').hidden = !S.asof && !S.ahead; $('h1').textContent = P.title || 'חישוב ריביות';
@@ -2643,12 +2652,12 @@ function render() {
   const cn0 = document.querySelector('#nav a[aria-current]'); if (h !== last && cn0) { const b = $('nav').getBoundingClientRect(), q = cn0.getBoundingClientRect(); if (q.left < b.left || q.right > b.right) $('nav').scrollLeft += q.left + q.width / 2 - b.left - b.width / 2; }
   $('tip').hidden = true; if (h !== last) { if (acc) { S.f = { q: '', t: '', ok: '', y: '' }; S.whatif = {}; } S.n = 0; S.lp = 0; S.doc = null; if (v !== 'family') hfl = null; if (v !== 'loans') lfl = null; if (v !== 'backup') mg = null; }
   fBar(); if (!ready && v !== 'calc' && v !== 'guide') return;
-  if (drawing) { later(); return; } drawing = true; try { main.innerHTML = V[v](em ? em[2] : undefined); } finally { drawing = false; } ro.disconnect(); if ($('s0')) { ro.observe($('s0')); drawChart(); }
+  if (drawing) { later(); return; } drawing = true; const was = h === last ? [...main.querySelectorAll('details[open]>summary')].map(x => x.textContent) : []; let html; try { html = V[v](em ? em[2] : undefined); } finally { drawing = false; } if (bg === true && h === last && html === drawn && drawnEl && drawnEl === main.firstElementChild) return; main.innerHTML = drawn = html; drawnEl = main.firstElementChild; if (was.length) main.querySelectorAll('details:not([open])>summary').forEach(x => { if (was.includes(x.textContent)) x.parentNode.open = true; }); ro.disconnect(); if ($('s0')) { ro.observe($('s0')); drawChart(); }
   const tb = main.querySelector('.tabs [aria-pressed=true]'); if (tb) { const b = tb.parentNode.getBoundingClientRect(), q = tb.getBoundingClientRect(); if (q.left < b.left || q.right > b.right) tb.parentNode.scrollLeft += q.left + q.width / 2 - b.left - b.width / 2; }
   if (h !== last) { if (last) scrollTo(0, 0); last = h; } else if (fid && $(fid)) { $(fid).focus({ preventScroll: true }); if (sel) try { $(fid).setSelectionRange(...sel); } catch {} }
 }
-addEventListener('hashchange', render);
-let pend; const later = () => { clearTimeout(pend); pend = setTimeout(() => { if (main.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return later(); render(); }, 60); };
+addEventListener('hashchange', () => render());
+let pend; const later = () => { clearTimeout(pend); pend = setTimeout(() => { if (main.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return later(); render(true); }, 60); };
 async function start(st) {
   if (st && st.S) { S = { ...S, ...st.S }; last = location.hash.slice(1) || 'home'; } render();
   const use = async n => { try { return window.claude?.use ? await window.claude.use(n) : null; } catch { return null; } };
