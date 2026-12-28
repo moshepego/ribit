@@ -2730,6 +2730,8 @@ function render(bg) {
   if (h !== last) { if (last) scrollTo(0, 0); last = h; } else if (fid && $(fid)) { $(fid).focus({ preventScroll: true }); if (sel) try { $(fid).setSelectionRange(...sel); } catch {} }
 }
 addEventListener('hashchange', () => render());
+/* בלי תקרה הדפדפן מקבל שנה בת חמש ספרות, כמו 20205 */
+document.addEventListener('focusin', e => { const t = e.target; if (t.type === 'date' && !t.max) t.max = '9999-12-31'; });
 let pend; const later = () => { clearTimeout(pend); pend = setTimeout(() => { if (main.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return later(); render(true); }, 60); };
 async function start(st) {
   if (st && st.S) { S = { ...S, ...st.S }; last = location.hash.slice(1) || 'home'; } render();
