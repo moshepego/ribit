@@ -222,14 +222,14 @@ dialog{padding-bottom:0}dialog :is(input,select,textarea){scroll-margin:70px 0 1
 @media(max-width:600px){.flat{grid-template-columns:1fr 1fr;gap:10px 16px}.flat dd{font-size:16px}.ca tbody td:nth-child(6){grid-area:3/1/4/4;margin-top:6px}.txb button{flex:1;min-height:40px}}
 @media(max-width:600px){.seg{gap:6px}.seg button{flex:1 1 auto;padding-inline:6px;font-size:15px}}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}#x-mh{margin:-8px 0 0}@media(min-width:601px){.ph{display:none}}@media(max-width:600px){#dlg .dact button{padding-inline:12px;font-size:15px}#dlg .dact .row{gap:6px}}
-#toast{pointer-events:none}#toast button{pointer-events:auto}
+#exit{align-self:center;flex:none;min-height:36px;padding:4px 14px;margin-block-end:4px}#exit[hidden]{display:none}#toast{pointer-events:none}#toast button{pointer-events:auto}
 #gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;overflow:auto;padding:24px}#gate>div{max-width:480px;display:grid;gap:18px}#gate p{margin:0;font-size:18px}#gate .gb{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <script>try{const s=localStorage.getItem("ribit-look");if(s)document.documentElement.dataset.skin=s;if(localStorage.getItem("ribit-dense"))document.documentElement.dataset.dense=1}catch{}</script>
 </head>
 <body>
 <header>
-  <div class="frame"><div class="ftabs" id="tabs"></div><button id="plus" type="button" class="ico" data-a="newtab" aria-label="כרטיסייה חדשה" title="כרטיסייה חדשה"></button><button id="helpb" type="button" class="ico" data-a="help" aria-label="עזרה למסך הזה" title="עזרה למסך הזה"></button><button id="lockb" type="button" class="ico" data-a="locknow" aria-label="נעילת התוכנה" title="נעילת התוכנה" hidden></button><h1 id="h1">חישוב ריביות</h1></div>
+  <div class="frame"><div class="ftabs" id="tabs"></div><button id="plus" type="button" class="ico" data-a="newtab" aria-label="כרטיסייה חדשה" title="כרטיסייה חדשה"></button><button id="helpb" type="button" class="ico" data-a="help" aria-label="עזרה למסך הזה" title="עזרה למסך הזה"></button><button id="exit" type="button" data-a="fwipe" hidden>יציאה</button><button id="lockb" type="button" class="ico" data-a="locknow" aria-label="נעילת התוכנה" title="נעילת התוכנה" hidden></button><h1 id="h1">חישוב ריביות</h1></div>
   <div class="tool">
     <div class="hist"><button id="back" type="button" class="ico" aria-label="אחורה" title="אחורה" disabled></button><button id="fwd" type="button" class="ico" aria-label="קדימה" title="קדימה" disabled></button></div>
     <div class="omni"><input id="omni" type="text" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="חיפוש חשבון, פעולה או תרגיל" placeholder="חיפוש חשבון, פעולה או תרגיל" autocomplete="off" spellcheck="false" enterkeyhint="go"><ul id="sug" role="listbox" aria-label="הצעות" hidden></ul></div>
@@ -1908,7 +1908,7 @@ const GUIDE = [
   ['התחלה', [
     ['מה יש בתוכנה', 'home', 'התוכנה מנהלת חשבונות עם הפקדות ומשיכות, ומחשבת כמה ריבית נצברה ומה היתרה בכל יום. יש בה גם הלוואות, כרטיסי לקוחות וחשבון הבית. אלה המסכים:', ['[[סקירה]]: היתרה הכוללת, רשימת החשבונות, הפעולות האחרונות, מה דורש טיפול וגרף.', '[[הלוואות]]: הלוואות שמוחזרות בתשלומים, ומי מאחר.', '[[שיקים]]: אילו שיקים ממתינים ומה הופקד.', '[[חשבון הבית]]: הכנסות והוצאות של הבית, חודש אחר חודש.', '[[לקוחות]]: כרטיס לכל לקוח, עם החשבונות וההלוואות שלו.', '[[חיפוש מתקדם]]: חיפוש בכל הפעולות.', '[[עוד]]: כל השאר. אקסל, גיבוי, התאמה לבנק, דוחות, סגירת חודש, בדיקת תקינות, מחשבונים, מעשר וחומש, הערות והגדרות.'], 'החשבונות, ההלוואות וחשבון הבית נפרדים זה מזה. היתרה שבסקירה כוללת רק את החשבונות. סימן השאלה למעלה מציג הסבר על המסך הפתוח.', 'ul'],
     ['שימוש יומיומי', 'home', 'מה עושים באופן קבוע:', ['נכנסים ל[[סקירה]] ועוברים על [[דורש טיפול]]: תשלומים באיחור, שיקים להפקדה וריבית חסרה.', 'כל הפקדה או משיכה רושמים בכפתורים [[הפקדה]] ו[[משיכה]] שלמעלה, או בשורה של החשבון. תשלום של הלוואה רושמים במסך של אותה הלוואה.', 'בסוף החודש עוברים על [[בדיקת תקינות]], ואחר כך על [[סגירת חודש]].', 'פעם בחודש מורידים קובץ גיבוי במסך [[גיבוי וקוד]].']],
-    ['איפה הנתונים נשמרים', '', 'הנתונים נשמרים בגוגל דרייב שלך, בתיקייה "תוכנת חישוב ריביות". בעל האתר ומבקרים אחרים לא רואים אותם.', ['כל שינוי נשמר לבד תוך כמה שניות. בדפדפן נשאר עותק, כדי שאפשר יהיה לרשום גם בלי אינטרנט.', 'במכשיר אחר נכנסים עם אותו חשבון גוגל, והנתונים מופיעים.', 'במחשב של מישהו אחר לוחצים בסיום [[יציאה מהחשבון]], במסך [[גיבוי וקוד]]. כך העותק נמחק מהדפדפן.'], 'אחרי שעה של עבודה גוגל עשוי לבקש התחברות מחדש. מה שנרשם בינתיים לא הולך לאיבוד.'],
+    ['איפה הנתונים נשמרים', '', 'הנתונים נשמרים בגוגל דרייב שלך, בתיקייה "תוכנת חישוב ריביות". בעל האתר ומבקרים אחרים לא רואים אותם.', ['כל שינוי נשמר לבד תוך כמה שניות. בדפדפן נשאר עותק, כדי שאפשר יהיה לרשום גם בלי אינטרנט.', 'במכשיר אחר נכנסים עם אותו חשבון גוגל, והנתונים מופיעים.', 'במחשב של מישהו אחר לוחצים בסיום [[יציאה]], למעלה. כך העותק נמחק מהדפדפן.'], 'אחרי שעה של עבודה גוגל עשוי לבקש התחברות מחדש. מה שנרשם בינתיים לא הולך לאיבוד.'],
     ['ניווט וחיפוש', '', 'התוכנה בנויה כמו דפדפן. כל חשבון, לקוח או הלוואה נפתחים בכרטיסייה משלהם.', ['סוגרים כרטיסייה ב-X שלה. הפלוס פותח כרטיסייה חדשה.', 'שורת החיפוש למעלה מוצאת חשבונות, לקוחות, הלוואות, מסכים והוראות. במחשב אפשר להגיע אליה עם {{Ctrl+K}}.', 'כותבים בשורה תרגיל, למשל {{5000*0.12}}, ומקבלים תוצאה.']],
     ['תיקון טעות', '', 'כל דבר אפשר לתקן או לבטל.', ['החץ המעוגל למעלה מבטל את השינוי האחרון, עד 50 שינויים אחורה. אחרי רענון של הדף הוא מתחיל מחדש.', 'לתיקון פעולה לוחצים על התאריך שלה, משנים ושומרים. באותו חלון אפשר גם למחוק.', 'לחזרה למצב של יום קודם משחזרים גיבוי במסך [[גיבוי וקוד]].']]]],
   ['חשבונות וריבית', [
@@ -2110,11 +2110,11 @@ function fBar() {
   b.hidden = !t; b.innerHTML = t ? `<span>${t[0]}</span><span class="row">${t[1]}</span>` : '';
 }
 const fSite = () => `<section><h3>החשבון שלך</h3><p>מחובר עם <b class="n">${esc(F.who())}</b></p><p>${fst.err ? `<span class="sev bad">לא נשמר</span> &nbsp; ${esc(fst.err)}` : fst.clash ? '<span class="sev warn">צריך לבחור</span> &nbsp; גם הקובץ שבגוגל דרייב וגם מה שכאן השתנו.' : `<span class="sev good">פועל</span> &nbsp; כל שינוי נשמר בדרייב תוך כמה שניות${fst.at ? `. נשמר לאחרונה ב-<span class="n">${new Date(fst.at).toTimeString().slice(0, 5)}</span>` : ''}`}</p><p class="row">${fst.clash ? '<button class="pri" data-a="fcmp">השוואה ובחירה</button>' : '<button data-a="fnow">שמירה עכשיו</button>'}<button data-a="fwipe">יציאה מהחשבון</button>${fst.link ? `<a class="lnk" href="${esc(fst.link)}" target="_blank" rel="noopener noreferrer">פתיחת התיקייה בדרייב</a>` : ''}</p><p class="mut sm">הנתונים נמצאים בקובץ "נתוני תוכנת הריביות", בתיקייה "${GF}", ולידו גיבויים של 30 הימים האחרונים. הקבצים אינם מוגנים בסיסמה, ואין לערוך אותם ביד.</p></section>`;
-const wipeDlg = () => open('יציאה מהחשבון', '<p style="margin:0">הדפדפן מחזיק עותק של הנתונים כדי שהאתר ייפתח מהר. ביציאה הוא נמחק, וזה חשוב במיוחד במחשב של מישהו אחר. הנתונים שבדרייב נשארים. במחשב כזה צריך גם לצאת מחשבון גוגל.</p>', () => slowly(async () => {
-  await fSync(); if (!fOn()) return 'השינויים האחרונים עוד לא נשמרו בדרייב, ולכן לא נמחק כלום.';
+const wipeDlg = () => open('יציאה מהחשבון', `<p style="margin:0">מחובר עכשיו: <b class="n">${esc(F.who())}</b></p>` + '<p style="margin:0">הדפדפן מחזיק עותק של הנתונים כדי שהאתר ייפתח מהר. ביציאה הוא נמחק, וזה חשוב במיוחד במחשב של מישהו אחר. הנתונים שבדרייב נשארים. במחשב כזה צריך גם לצאת מחשבון גוגל.</p>', () => slowly(async () => {
+  await fSync(); if (!fOn()) return 'השינויים האחרונים עוד לא נשמרו בדרייב, ולכן לא יצאת ולא נמחק כלום. אם למעלה מופיע הכפתור "התחברות", מתחברים ומנסים שוב.';
   outNow(); await F.wipe();
 }), '', 'מחיקה ויציאה');
-const outNow = () => { fst.out = true; ready = false; clearTimeout(ft); clearTimeout(fr); $('fbar').hidden = true; document.querySelector('header').hidden = true; main.innerHTML = '<section><h2>יצאת מהחשבון</h2><p class="mut">הם שמורים בגוגל דרייב שלך. אפשר לסגור את הדף.</p><p><a href="./">כניסה מחדש</a></p></section>'; };
+const outNow = () => { fst.out = true; ready = false; clearTimeout(ft); clearTimeout(fr); $('fbar').hidden = true; document.querySelector('header').hidden = true; main.innerHTML = '<section><h2>יצאת מהחשבון</h2><p class="mut">הנתונים שמורים בגוגל דרייב שלך. אפשר לסגור את הדף.</p><p><a href="./">כניסה מחדש</a></p></section>'; };
 addEventListener('ribit-out', () => { if (dlg.open) dlg.close(); outNow(); });
 /* הקמת האתר: הקוד הקצר מודבק בסקריפטים של גוגל, והתוכנה עצמה נקראת מקובץ בדרייב */
 const siteLib = () => window.SITE_GS ? Promise.resolve(window.SITE_GS) : new Promise((ok, no) => { const x = document.createElement('script'); x.src = 'site.js'; x.onload = () => ok(window.SITE_GS); x.onerror = () => no(new Error('site')); document.head.append(x); });
@@ -2716,7 +2716,7 @@ let drawing = false, drawn = '', drawnEl = null;
 /* bg: עדכון שהגיע ברקע. אם המסך יוצא זהה לא נוגעים בו */
 function render(bg) {
   if (press && ready && !shut) { held2 = true; return; } held2 = false;
-  if (shut) { if (!P.pin) unlock(); return; } $('lockb').hidden = !P.pin || !ready; $('helpb').hidden = location.hash === '#guide';
+  if (shut) { if (!P.pin) unlock(); return; } $('lockb').hidden = !P.pin || !ready; $('helpb').hidden = location.hash === '#guide'; $('exit').hidden = !ready; if (F && F.who) $('exit').title = 'יציאה מהחשבון ' + F.who();
   const h = location.hash.slice(1) || 'home', em = h.match(/^(acc|loan|client)-(.+)$/), acc = em && em[1] === 'acc', v = em ? em[1] : V[h] ? h : 'home', f = document.activeElement, fid = main.contains(f) ? f.id : '', sel = fid && f.selectionStart != null ? [f.selectionStart, f.selectionEnd] : null;
   $('asof').value = asOf(); $('heb').textContent = heb(asOf()); $('today').hidden = !S.asof && !S.ahead; $('h1').textContent = P.title || 'חישוב ריביות';
   { const o = v === 'family' ? 'הכנסה או הוצאה' : v === 'loan' ? 'רישום תשלום' : ''; $('newtx').textContent = o || 'הפקדה'; $('newwd').hidden = !!o; }
